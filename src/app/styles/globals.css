@@ -1,8 +1,16 @@
+
 @import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffdf9;
+  --foreground: #343034;
+
+  --pink: #f8eef1;
+  --rose: #d9a6b2;
+  --rose-dark: #b97d8d;
+  --cream: #fffdf9;
+  --charcoal: #343034;
+  --muted: #82777b;
 }
 
 @theme inline {
@@ -46,7 +54,12 @@
   margin-left: -10px;
   margin-top: -10px;
   border-radius: 9999px;
-  background: radial-gradient(circle, #5651e5 0%, #709dff 60%, transparent 80%);
+  background: radial-gradient(
+    circle,
+    #d9a6b2 0%,
+    #f0cbd4 60%,
+    transparent 80%
+  );
   opacity: 0.6;
   transform: scale(0);
   animation: ripple-expand 0.8s ease-out forwards;
@@ -63,20 +76,18 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
 @layer base {
   body {
-    @apply bg-[#ecf0f3] tracking-wide text-[#1f2937];
+    @apply tracking-wide;
   }
 
   h1,
@@ -85,8 +96,8 @@ html {
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), sans-serif;
-    @apply font-bold;
+    font-family: var(--font-heading), serif;
+    @apply font-medium;
   }
 
   h1 {
@@ -102,6 +113,11 @@ html {
   }
 
   button {
-    @apply rounded-xl bg-gradient-to-r from-[#ff6b4a] to-[#ff9a6c] text-white uppercase shadow-xl shadow-[#ff6b4a]/30;
+    @apply rounded-full;
+  }
+
+  ::selection {
+    background: #d9a6b2;
+    color: #343034;
   }
 }

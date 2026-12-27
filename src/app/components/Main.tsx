@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
@@ -81,28 +82,28 @@ export default function Main() {
   }, [mobilePhotoLoaded])
 
   return (
-    <div
+    <section
       id="home"
-      data-navbar-theme="dark"
-      className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0a] md:h-screen"
+      className="relative min-h-screen w-full overflow-hidden bg-[#fffdf9] md:h-screen"
     >
-      <div className="absolute inset-y-0 right-12 hidden w-full md:block md:w-[38%] lg:w-[32%]">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#ff6b4a] via-[#e8497a] to-[#5651e5]" />
+      {/* Decorative background */}
+      <div className="pointer-events-none absolute top-0 right-0 h-[65%] w-full bg-[#f8eef1] md:h-full md:w-[43%]" />
 
-        {/* Black vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(0,0,0,0.65),transparent_45%)]" />
+      <div className="pointer-events-none absolute top-24 right-[8%] hidden h-72 w-72 rounded-full border border-[#d9a6b2]/40 md:block" />
 
-        <div className="absolute top-[15%] -right-16 h-80 w-80 rounded-full bg-black/25 blur-3xl" />
-        <div className="absolute -right-24 bottom-[10%] h-96 w-96 rounded-full bg-[#3a0ca3]/45 blur-3xl" />
-        <div className="absolute bottom-[-5%] left-[10%] h-64 w-64 rounded-full bg-black/30 blur-3xl" />
+      <div className="pointer-events-none absolute top-36 right-[12%] hidden h-52 w-52 rounded-full bg-[#d9a6b2]/20 blur-3xl md:block" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(255,255,255,0.12),transparent_55%)]" />
+      <div className="pointer-events-none absolute bottom-20 left-[-100px] h-64 w-64 rounded-full bg-[#f8eef1] blur-3xl" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
+      {/* Desktop photo */}
+      <div className="absolute inset-y-0 right-0 hidden w-[43%] md:block">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#f8eef1] via-[#f3e2e7] to-[#ead0d8]" />
+
+        <div className="absolute right-10 bottom-10 left-10 top-10 rounded-t-full border border-white/60" />
 
         <div
           ref={photoRef}
-          className="absolute top-28 bottom-0 left-[-32%] z-10 w-auto opacity-0 md:top-32 lg:top-36"
+          className="absolute inset-x-0 bottom-0 z-10 flex h-[88%] items-end justify-center opacity-0"
         >
           <Image
             src={HeroImg}
@@ -111,85 +112,108 @@ export default function Main() {
             height={1000}
             priority
             onLoad={() => setDesktopPhotoLoaded(true)}
-            className="h-full w-auto object-contain object-bottom brightness-75 contrast-90 drop-shadow-[0_0_60px_rgba(255,255,255,0.12)] grayscale"
+            className="h-full w-auto object-contain object-bottom drop-shadow-[0_15px_25px_rgba(100,60,70,0.12)]"
           />
         </div>
+
+        <p className="absolute right-8 bottom-8 z-20 text-xs tracking-[0.25em] text-[#806d73] uppercase">
+          Design · Develop · Create
+        </p>
       </div>
 
-      {/* Left: text content */}
-      <div className="relative mx-auto flex w-full max-w-[1240px] items-end px-4 pt-32 pb-0 sm:px-6 md:h-full md:items-center md:px-10 lg:px-16 xl:max-w-[1440px] 2xl:max-w-[1560px]">
-        <div className="w-full text-center md:w-1/2 md:text-left">
+      {/* Main introduction */}
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] items-center px-6 pt-28 pb-12 sm:px-10 md:h-full md:min-h-0 md:px-16 lg:px-24">
+        <div className="w-full text-center md:w-[57%] md:text-left">
           <p
             ref={eyebrowRef}
-            className="text-sm font-semibold tracking-[0.2em] text-gray-500 uppercase opacity-0 lg:text-base"
+            className="text-xs font-medium tracking-[0.25em] text-[#b17d8b] uppercase opacity-0 sm:text-sm"
           >
             {aboutMe.hero.eyebrow}
           </p>
 
           <h1
             ref={headingRef}
-            className="py-4 text-5xl font-bold text-gray-300 opacity-0 sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl"
+            className="py-5 text-5xl leading-[1.1] font-normal tracking-tight text-[#343034] opacity-0 sm:text-6xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
-            <span className="font-normal">{aboutMe.hero.headingPrefix}</span>{' '}
-            <span className="font-bold text-white">{aboutMe.name}</span>
+            <span className="block font-normal">
+              {aboutMe.hero.headingPrefix}
+            </span>
+            <span className="font-semibold italic text-[#b97d8d]">
+              {aboutMe.name}.
+            </span>
           </h1>
 
           <p
             ref={paragraphRef}
-            className="mx-auto max-w-[90%] text-gray-500 opacity-0 sm:max-w-[500px] md:mx-0 lg:max-w-[550px]"
+            className="mx-auto max-w-[480px] text-sm leading-7 text-[#82777b] opacity-0 sm:text-base md:mx-0"
           >
             {aboutMe.hero.tagline}
           </p>
 
+          {/* Buttons */}
           <div
             ref={ctaRef}
-            className="mt-6 flex flex-col items-center gap-4 opacity-0 sm:flex-row sm:justify-center md:justify-start"
+            className="mt-8 flex flex-col items-center gap-5 opacity-0 sm:flex-row sm:justify-center md:justify-start"
           >
             <a href="/resume.pdf" download>
-              <button className="flex items-center gap-2 rounded-xl bg-[#ff6b4a] px-6 py-3 text-sm font-semibold text-white uppercase shadow-xl shadow-[#ff6b4a]/20 transition-transform duration-300 hover:scale-105 lg:px-7 lg:py-3.5">
-                <AiOutlineDownload className="animate-bounce" size={16} />
+              <button className="flex items-center gap-3 rounded-full bg-[#d9a6b2] px-7 py-3.5 text-xs font-semibold tracking-wider text-[#343034] shadow-lg shadow-[#d9a6b2]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#c991a0]">
+                <AiOutlineDownload size={16} />
                 Download Resume
               </button>
             </a>
 
-            <Link href={'/#projects'} scroll={false}>
-              <span className="flex items-center gap-1 text-sm font-medium text-gray-300 transition-colors duration-300 hover:text-white">
-                View Projects
-                <AiOutlineArrowRight size={14} />
+            <Link href="/#projects">
+              <span className="group flex items-center gap-2 text-sm font-medium text-[#5c5055] transition-colors hover:text-[#b97d8d]">
+                Explore My Work
+                <AiOutlineArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
             </Link>
           </div>
 
-          {/* Social row */}
-          <div ref={socialRef} className="mt-10 opacity-0">
-            <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">
-              Connect With Me
+          {/* Social links */}
+          <div ref={socialRef} className="mt-12 opacity-0">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.25em] text-[#a99ba0] uppercase">
+              Find me on
             </p>
+
             <div className="flex justify-center gap-3 md:justify-start">
-              <a href={aboutMe.linkedin} target="_blank" rel="noreferrer">
-                <div className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#ff6b4a]/50 hover:text-[#ff6b4a] lg:h-12 lg:w-12">
-                  <FaLinkedinIn />
-                </div>
+              <a
+                href={aboutMe.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e9dce0] bg-white text-[#806d73] transition-all duration-300 hover:-translate-y-1 hover:border-[#d9a6b2] hover:bg-[#f8eef1] hover:text-[#b97d8d]"
+              >
+                <FaLinkedinIn />
               </a>
-              <a href={aboutMe.github} target="_blank" rel="noreferrer">
-                <div className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#ff6b4a]/50 hover:text-[#ff6b4a] lg:h-12 lg:w-12">
-                  <FaGithub />
-                </div>
+
+              <a
+                href={aboutMe.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e9dce0] bg-white text-[#806d73] transition-all duration-300 hover:-translate-y-1 hover:border-[#d9a6b2] hover:bg-[#f8eef1] hover:text-[#b97d8d]"
+              >
+                <FaGithub />
               </a>
-              <Link href={'/#contact'} scroll={false}>
-                <div className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#ff6b4a]/50 hover:text-[#ff6b4a] lg:h-12 lg:w-12">
-                  <FaEnvelope />
-                </div>
-              </Link>
+
+              <a
+                href={`mailto:${aboutMe.email}`}
+                aria-label="Email"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e9dce0] bg-white text-[#806d73] transition-all duration-300 hover:-translate-y-1 hover:border-[#d9a6b2] hover:bg-[#f8eef1] hover:text-[#b97d8d]"
+              >
+                <FaEnvelope />
+              </a>
             </div>
           </div>
 
-          {/* Mobile only photo */}
+          {/* Mobile photo */}
           <div
             ref={mobilePhotoRef}
-            className="relative mx-auto mt-10 w-[220px] opacity-0 sm:w-[260px] md:hidden"
+            className="relative mx-auto mt-12 w-[220px] opacity-0 sm:w-[260px] md:hidden"
           >
-            <div className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.2),transparent_65%)]" />
+            <div className="absolute inset-0 rounded-t-full bg-gradient-to-br from-[#f8eef1] to-[#ead0d8]" />
+
             <Image
               src={HeroImgMobile}
               alt={aboutMe.name}
@@ -197,25 +221,28 @@ export default function Main() {
               height={726}
               priority
               onLoad={() => setMobilePhotoLoaded(true)}
-              className="h-auto w-full object-contain brightness-75 contrast-90 grayscale"
+              className="relative z-10 h-auto w-full object-contain"
             />
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-2 hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-gray-400 md:left-8 md:flex lg:left-16">
-        Scroll down to know more
-        <span className="animate-bounce">↓</span>
+      {/* Scroll indicator */}
+      <div className="absolute bottom-7 left-8 hidden items-center gap-3 text-xs tracking-wider text-[#a99ba0] md:flex lg:left-16">
+        <span className="h-px w-10 bg-[#d9a6b2]" />
+        SCROLL TO EXPLORE
+        <span className="animate-bounce text-[#b97d8d]">↓</span>
       </div>
 
+      {/* Contact circle */}
       <Link
-        href={'/#contact'}
-        scroll={false}
-        className="absolute right-6 bottom-8 hidden h-20 w-20 items-center justify-center md:right-10 md:flex lg:right-20"
+        href="/#contact"
+        className="absolute right-8 bottom-8 hidden h-20 w-20 items-center justify-center md:flex lg:right-16"
+        aria-label="Go to contact section"
       >
         <svg
           viewBox="0 0 100 100"
-          className="animate-spin-slow absolute h-full w-full"
+          className="absolute h-full w-full animate-spin-slow"
         >
           <defs>
             <path
@@ -224,14 +251,17 @@ export default function Main() {
               fill="none"
             />
           </defs>
-          <text fontSize="8" letterSpacing="2" fill="white" opacity="0.8">
-            <textPath href="#circlePath">CONTACT NOW • CONTACT NOW • </textPath>
+          <text fontSize="8" letterSpacing="2" fill="#806d73">
+            <textPath href="#circlePath">
+              CONTACT ME • CONTACT ME •
+            </textPath>
           </text>
         </svg>
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black">
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d9a6b2] text-[#343034] transition-transform duration-300 hover:scale-110">
           <AiOutlineArrowRight size={18} />
         </div>
       </Link>
-    </div>
+    </section>
   )
 }

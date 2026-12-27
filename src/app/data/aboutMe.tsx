@@ -1,101 +1,83 @@
-// ─────────────────────────────────────────────────────────────────────────
-// SITE CONFIG — this is the ONE file you need to edit to make this
-// portfolio yours. Every string below is placeholder content: swap it
-// for your own name, bio, links, and numbers.
-//
-// Other files you may want to touch after this one:
-//   - src/app/data/myProjects.tsx   → your project list + images
-//   - public/assets/                → your hero photo + project images
-//   - public/resume.pdf             → your resume
-//   - src/app/layout.tsx            → page <title> / meta description
-// ─────────────────────────────────────────────────────────────────────────
 
 import {
   SiJavascript,
-  SiTypescript,
-  SiDart,
   SiReact,
   SiNextdotjs,
-  SiFlutter,
   SiHtml5,
   SiCss,
   SiTailwindcss,
 } from 'react-icons/si'
 
-// Basic identity + contact links (shown in navbar, hero, footer, contact section)
-const name = 'Your Name'
-const role = 'Mobile & Frontend Developer'
-const linkedin = 'https://www.linkedin.com/in/your-handle/'
-const github = 'https://github.com/your-handle'
-const email = 'you@example.com'
-const location = 'Your City, Your Country'
+// Personal information
+const name = 'Ke Xuan'
+const role = 'Digital Design & Development Student'
+const linkedin = 'https://www.linkedin.com/in/ke-xuan-lee-070bb9338/'
+const github = 'https://github.com/KeXuan636'
+const email = 'kexuanlee0709@gmail.com'
+const location = 'Singapore'
 
-// Auto-calculates "X+ years experience" from the year you started working.
-// Change 2021 to whatever year is true for you.
-const yearsOfExperience = new Date().getFullYear() - 2021
-
-// Hero section (top of homepage)
+// Hero section
 const hero = {
-  eyebrow: "Let's Turn Ideas Into Reality",
-  headingPrefix: 'Meet', // renders as: {headingPrefix} {name}
-  tagline: `A Mobile & Frontend Developer with ${yearsOfExperience}+ years of experience specializing in React Native, ReactJS, and Flutter.`,
+  eyebrow: 'Designing Ideas Into Digital Experiences',
+  headingPrefix: 'Hello, I’m',
+  tagline:
+    'A Digital Design & Development student interested in creating thoughtful designs and meaningful digital experiences through technology.',
 }
 
 // About section
 const about = {
-  heading: 'A developer focused on mobile & web.',
+  heading: 'A little about me.',
   bioParagraphs: [
-    `I'm a Mobile & Frontend Engineer with ${yearsOfExperience}+ years of experience specializing in React Native, ReactJS, and Flutter. Having built products across multiple startups, I'm no stranger to fast-paced environments — wearing multiple hats, shipping quickly, and solving real user problems.`,
-    'I build high-performance, cross-platform applications with a strong focus on clean architecture, scalability, and user experience.',
+    "I'm Ke Xuan, a Digital Design & Development student with an interest in both design and technology. I enjoy exploring how digital experiences can be made more intuitive, engaging, and visually appealing.",
+    'Through academic projects and practical experience, I have explored frontend development, mobile applications, website development, and digital experiences. I am always looking for opportunities to learn, improve, and turn ideas into something meaningful.',
   ],
   stats: [
-    { value: `${yearsOfExperience}+`, label: 'Years Experience' },
-    { value: '10+', label: 'Projects Contributed To' },
-    { value: '4', label: 'Core Stacks' },
+    { value: '5+', label: 'Projects Worked On' },
+    { value: '3', label: 'Areas of Interest' },
+    { value: '2027', label: 'Expected Graduation' },
   ],
 }
 
-// Footer tagline (mobile + desktop variants shown on the homepage footer)
+// Footer
 const footer = {
-  taglineMobile:
-    "Great products start as ideas. Let's build the ones worth remembering.",
-  taglineDesktop: "Let's turn ideas into reality.",
+  taglineMobile: 'Curious mind. Creative ideas. Continuous learning.',
+  taglineDesktop: 'Let’s create something meaningful.',
 }
 
+// Programming languages
 const languages = [
-  { icon: SiJavascript, label: 'JavaScript ES6+' },
-  { icon: SiTypescript, label: 'TypeScript' },
-  { icon: SiDart, label: 'Dart' },
+  { icon: SiJavascript, label: 'JavaScript' },
   { icon: SiHtml5, label: 'HTML5' },
   { icon: SiCss, label: 'CSS' },
 ]
 
+// Frameworks and tools
 const frameworks = [
+  { icon: SiReact, label: 'React' },
   { icon: SiReact, label: 'React Native' },
-  { icon: SiReact, label: 'ReactJS' },
   { icon: SiNextdotjs, label: 'Next.js' },
   { icon: SiTailwindcss, label: 'Tailwind CSS' },
-  { icon: SiFlutter, label: 'Flutter' },
 ]
 
+// Areas of interest
 const services = [
   {
     number: '01',
     title: 'Frontend Development',
     description:
-      'I craft clean, responsive, and pixel-perfect interfaces using ReactJS and Next.js focused on performance, accessibility, and a seamless user experience.',
+      'Building responsive and user-friendly websites with a focus on functionality, usability, and visual details.',
   },
   {
     number: '02',
-    title: 'Mobile Development',
+    title: 'UI & Digital Experiences',
     description:
-      'I build cross-platform mobile apps with React Native and Flutter, delivering native-feeling experiences from a single codebase across iOS and Android.',
+      'Exploring how thoughtful layouts, interactions, and visual design can create better digital experiences.',
   },
   {
     number: '03',
-    title: 'Performance & Scalability',
+    title: 'Problem Solving',
     description:
-      'From clean architecture to efficient state management, I make sure every application stays fast, maintainable, and ready to grow with your product.',
+      'Learning new technologies, exploring different approaches, and finding practical solutions to development challenges.',
   },
 ]
 
@@ -106,7 +88,6 @@ const aboutMe = {
   github,
   email,
   location,
-  yearsOfExperience,
   hero,
   about,
   footer,

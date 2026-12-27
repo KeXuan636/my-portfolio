@@ -1,18 +1,18 @@
-// ─────────────────────────────────────────────────────────────────────────
-// PROJECTS — replace these placeholder entries with your own work.
-// Each project needs an image; drop yours in public/assets/ and import it
-// below the same way the placeholders are imported.
-// ─────────────────────────────────────────────────────────────────────────
 
 import { StaticImageData } from 'next/image'
 
-import ProjectPlaceholder1 from '../../../public/assets/project-placeholder-1.png'
-import ProjectPlaceholder2 from '../../../public/assets/project-placeholder-2.png'
-import ProjectPlaceholder3 from '../../../public/assets/project-placeholder-3.png'
-import ProjectPlaceholder4 from '../../../public/assets/project-placeholder-4.png'
-import ProjectPlaceholder5 from '../../../public/assets/project-placeholder-5.png'
+import PizzaApp from '../../../public/assets/pizza-app.png'
+import TravelApp from '../../../public/assets/travel-app.png'
+import JioMe from '../../../public/assets/jiome-app.png'
+import EscapeRoom from '../../../public/assets/escaperoom.png'
+import ARNameCard from '../../../public/assets/ar-name-card.png'
+import LeafAndLoom from '../../../public/assets/leafandloom.png'
+import LearnRP from '../../../public/assets/learnrp.png'
+
+export type ProjectCategory = 'Programming' | 'VR/AR' | 'UI/UX'
 
 export type Project = {
+  category: ProjectCategory
   name: string
   description: string
   tech: string[]
@@ -28,71 +28,115 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Project One',
+    name: 'Jio Me Website',
+    category: 'Programming',
     description:
-      'One or two sentences describing what this project is and who it was built for.',
-    tech: ['React Native', 'TypeScript'],
+      'A campus-focused web application that helps students discover, join and manage interest groups and events, encouraging meaningful connections within the student community.',
+    tech: ['React', 'CSS', 'JavaScript'],
     keyFeatures: [
-      'Key feature or highlight one',
-      'Key feature or highlight two',
-      'Key feature or highlight three',
+      'Discover and join campus activities',
+      'Create and manage interest groups',
+      'Component-based, user-friendly interface',
     ],
-    image: ProjectPlaceholder1,
+    image: JioMe,
     live: {
-      playStore: 'https://play.google.com/store/apps/details?id=example',
-      appStore: 'https://apps.apple.com/app/example',
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/jiome-website',
     },
   },
   {
-    name: 'Project Two',
+    name: 'Pizza Menu Website',
+    category: 'Programming',
     description:
-      'A short summary of the problem this project solves and the impact it had.',
-    tech: ['React Native', 'TypeScript', 'Firebase'],
+      'An interactive pizza menu website that allows users to explore different pizzas through a clean, responsive and intuitive interface.',
+    tech: ['React', 'CSS', 'JavaScript'],
     keyFeatures: [
-      'Key feature or highlight one',
-      'Key feature or highlight two',
-      'Key feature or highlight three',
+      'Dynamic pizza menu display',
+      'Reusable React components',
+      'Responsive desktop and mobile layout',
     ],
-    image: ProjectPlaceholder2,
+    image: PizzaApp,
     live: {
-      web: 'https://example.com',
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/pizza-menu-website',
     },
   },
   {
-    name: 'Project Three',
-    description: 'Describe the product, the stack, and your role on it.',
-    tech: ['Flutter', 'Dart'],
+    name: 'Travel List Website',
+    category: 'Programming',
+    description:
+      'A productivity-focused travel packing application that helps users organise their belongings and track their packing progress before a trip.',
+    tech: ['React', 'CSS', 'JavaScript'],
     keyFeatures: [
-      'Key feature or highlight one',
-      'Key feature or highlight two',
+      'Add, delete, search and sort packing items',
+      'Track packing progress',
+      'Persistent data using local storage',
     ],
-    image: ProjectPlaceholder3,
-    code: 'https://github.com/your-handle/project-three',
-  },
-  {
-    name: 'Project Four',
-    description: 'Another project summary goes here.',
-    tech: ['Next.js', 'TypeScript'],
-    keyFeatures: [
-      'Key feature or highlight one',
-      'Key feature or highlight two',
-    ],
-    image: ProjectPlaceholder4,
+    image: TravelApp,
     live: {
-      web: 'https://example.com',
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/travel-list-website',
     },
   },
   {
-    name: 'Project Five',
-    description: 'Another project summary goes here.',
-    tech: ['React Native', 'TypeScript'],
+    name: 'Escape Room Game',
+    category: 'VR/AR',
+    description:
+      'An immersive virtual escape room experience that challenges players to solve four distinct puzzles through exploration, logical thinking and interactive gameplay.',
+    tech: ['Unity'],
     keyFeatures: [
-      'Key feature or highlight one',
-      'Key feature or highlight two',
+      'Four interconnected puzzles',
+      'Interactive virtual environment',
+      'Immersive visual and audio elements',
     ],
-    image: ProjectPlaceholder5,
+    image: EscapeRoom,
     live: {
-      playStore: 'https://play.google.com/store/apps/details?id=example',
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/escape-room-game',
+    },
+  },
+  {
+    name: 'AR Name Card',
+    category: 'VR/AR',
+    description:
+      'An augmented reality experience that transforms a traditional name card into an interactive digital introduction.',
+    tech: ['Unity', 'C#'],
+    keyFeatures: [
+      'Augmented reality image tracking',
+      'Interactive digital contact information',
+      'Integration of physical and digital experiences',
+    ],
+    image: ARNameCard,
+    live: {
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/ar-name-card',
+    },
+  },
+  {
+    name: 'Leaf and Loom E-commerce UI Design',
+    category: 'UI/UX',
+    description:
+      'A modern e-commerce design concept for sustainable and eco-friendly products, combining a calming visual identity with intuitive shopping experiences.',
+    tech: ['Figma', 'UI Design', 'UX Design'],
+    keyFeatures: [
+      'Product browsing and checkout user flows',
+      'Consistent visual design system',
+      'Reusable interface components',
+    ],
+    image: LeafAndLoom,
+    live: {
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/leaf-and-loom-ecommerce-ui-design',
+    },
+  },
+  {
+    name: 'Learn@RP UI/UX Design',
+    category: 'UI/UX',
+    description:
+      'A user-centred redesign of Republic Polytechnic’s learning platform, focused on improving accessibility, navigation and the overall student experience.',
+    tech: ['Figma', 'UI Design', 'UX Design'],
+    keyFeatures: [
+      'Improved information hierarchy',
+      'Simplified navigation and interactions',
+      'Student-centred interface design',
+    ],
+    image: LearnRP,
+    live: {
+      web: 'https://kx-portfolio-wjav.vercel.app/projects/learn-at-rp-ui-ux-design',
     },
   },
 ]

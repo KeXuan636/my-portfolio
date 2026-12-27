@@ -1,23 +1,33 @@
+
 'use client'
 
-import { useEffect, useRef } from 'react'
-import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/myProjects'
+import type { ProjectCategory } from '../data/myProjects'
 import ProjectCard from './ProjectCard'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PROJECTS_LIMIT = 5
+const categories = ['All', 'Programming', 'VR/AR', 'UI/UX'] as const
+
+type FilterCategory = 'All' | ProjectCategory
 
 export default function Projects() {
+  const [activeCategory, setActiveCategory] =
+    useState<FilterCategory>('All')
+
   const sectionRef = useRef<HTMLDivElement>(null)
   const eyebrowRef = useRef<HTMLParagraphElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const cardsRef = useRef<HTMLDivElement>(null)
 
-  const visibleProjects = projects.slice(0, PROJECTS_LIMIT)
+  const visibleProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter(
+          (project) => project.category === activeCategory
+        )
 
   useEffect(() => {
     const tl = gsap.timeline({
@@ -46,6 +56,14 @@ export default function Projects() {
     }
   }, [])
 
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [activeCategory])
+
   return (
     <div
       ref={sectionRef}
@@ -53,43 +71,54 @@ export default function Projects() {
       className="relative flex w-full scroll-mt-20 items-center overflow-hidden px-[20px] py-20 md:min-h-screen md:px-8 lg:px-16"
     >
       <div className="mx-auto w-full max-w-[1240px] xl:max-w-[1440px] 2xl:max-w-[1560px]">
+
         <p
           ref={eyebrowRef}
           className="py-2 text-sm font-semibold tracking-[0.2em] text-[#ff6b4a] uppercase"
         >
-          Projects
+          Portfolio
         </p>
 
         <h2
           ref={headingRef}
           className="max-w-[700px] py-2 text-4xl leading-[1.1] font-bold text-[#1f2937] sm:text-5xl md:text-6xl"
         >
-          A few projects I`ve helped build.
+          Selected Projects.
         </h2>
 
+        {/* Category filters */}
         <div
-          ref={cardsRef}
-          className="mt-14 grid grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          role="group"
+          aria-label="Filter projects"
+          className="mt-8 flex flex-wrap items-center gap-3"
         >
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+                activeCategory === category
+                  ? 'border-[#ff6b4a] bg-[#ff6b4a] text-white'
+                  : 'border-gray-300 bg-transparent text-[#1f2937] hover:border-[#ff6b4a] hover:text-[#ff6b4a]'
+              }`}
+            >
+              {category}
+            </button>
           ))}
-
-          <Link
-            href="/all-projects"
-            className="project-card group relative flex w-full items-center justify-center gap-4 self-center py-10"
-          >
-            <div className="relative flex items-center">
-              <span className="absolute left-0 h-16 w-16 rounded-full bg-gray-200 transition-colors duration-300" />
-              <p className="relative z-10 pl-9 text-sm font-semibold tracking-[0.2em] text-[#1f2937] uppercase group-hover:text-[#ff6b4a]">
-                View More Projects
-              </p>
-              <span className="relative z-10 ml-3 text-xl font-light text-[#1f2937]">
-                +
-              </span>
-            </div>
-          </Link>
         </div>
+
+        {/* Project cards */}
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleProjects.map((project) => (
+            <ProjectCard
+              key={project.name}
+              project={project}
+            />
+          ))}
+        </div>
+
       </div>
     </div>
   )
